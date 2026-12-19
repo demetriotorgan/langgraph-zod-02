@@ -27,5 +27,9 @@ export async function buildGraph(dbPath: string = './preference.db') {
   };
 }
 
-export const graph = async () => buildGraph();
+// export const graph = async () => buildGraph();
+export const graph = async () => {
+  const { graph } = await buildGraph();
+  return graph;
+};
 export default graph;
