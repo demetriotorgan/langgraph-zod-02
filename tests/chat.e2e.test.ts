@@ -6,7 +6,7 @@ import { unlinkSync, existsSync } from 'node:fs';
 
 describe('Chat de Recomendação Musical - Testes E2E', () => {
   let graph: any;
-  let memoryService: any;
+  let preferenceService: any;
   const testDbPath = './test-memory.db';
 
   before(async () => {
@@ -14,12 +14,13 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
       unlinkSync(testDbPath);
     }
 
-    const built = await buildGraph();
+    const built = await buildGraph(testDbPath);
     graph = built.graph;
-    memoryService = built.preferenceService;
+    preferenceService = built.preferenceService;
   });
 
   after(async () => {
+    await preferenceService?.close();
     if (existsSync(testDbPath)) {
       unlinkSync(testDbPath);
     }
@@ -51,15 +52,14 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
       'Resposta deve reconhecer as preferências'
     );
 
-    await new Promise(resolve => setTimeout(resolve, 500));
+    const savedPreferences = await preferenceService.getSummary(testThreadId);
 
-    const namespace = ['memories', testThreadId];
-    const savedMemories = await memoryService.store.search(namespace, { limit: 10 });
+    assert.ok(savedPreferences, 'Preferências devem estar salvas');
+    assert.equal(savedPreferences.name, 'Alex', 'Nome deve estar salvo');
 
-    assert.ok(savedMemories.length > 0, 'Preferências devem estar salvas');
-
-    const memoriesText = savedMemories.map((m: any) => m.value.data).join(' ');
-    assert.ok(memoriesText.includes('Alex'), 'Nome deve estar salvo');
+    const genres = (savedPreferences.favoriteGenres ?? []).map((g: string) => g.toLowerCase());
+    assert.ok(genres.includes('rock'), 'Gênero rock deve estar salvo');
+    assert.ok(genres.includes('metal'), 'Gênero metal deve estar salvo');
   });
 
   it('Deve manter múltiplas trocas e fazer sumarização', async () => {
@@ -88,7 +88,7 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     await new Promise(resolve => setTimeout(resolve, 500));
 
     const namespace = ['memories', testThreadId];
-    const savedMemories = await memoryService.store.search(namespace, { limit: 10 });
+    const savedMemories = await preferenceService.store.search(namespace, { limit: 10 });
 
     assert.ok(savedMemories.length > 0, 'Memórias devem existir');
 
@@ -118,7 +118,7 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     await new Promise(resolve => setTimeout(resolve, 500));
 
     const namespace = ['memories', testThreadId];
-    const savedMemories = await memoryService.store.search(namespace, { limit: 10 });
+    const savedMemories = await preferenceService.store.search(namespace, { limit: 10 });
 
     assert.ok(savedMemories.length > 0, 'Deve recuperar informações básicas');
 
