@@ -6,7 +6,7 @@
 | **Autor** | Demetrio |
 | **Data** | 19/12/2026 |
 | **Dia** | 02 |
-| **Status geral** | ✅ Teste 1 alinhado à aplicação e verde, com banco de teste isolado |
+| **Status geral** | ✅ Testes 1 e 2 alinhados à aplicação e verdes; sumarização registrada como `it.todo` da última aula, ainda não realizada |
 
 ---
 
@@ -117,8 +117,8 @@ Observação registrada: o teste levou cerca de 7,2 s, mas o processo total levo
 
 ## 8. 🧾 Dívidas e pendências registradas
 
-1. Testes 2 e 3 ainda conferem memória via `preferenceService.store.search` e continuam quebrando; serão redesenhados um por vez, na mesma língua do teste 1.
-2. O teste 2 fala em sumarização, mas o nó `summarize` ainda é stub: essa parte fica como exigência da última aula, vermelha ou pendente explícita, sem fingir que prova algo.
+1. O teste 3 ainda confere memória via `preferenceService.store.search` e continua quebrando; será redesenhado na mesma língua dos testes 1 e 2.
+2. A sumarização virou `it.todo` explícito, porque a última aula do módulo ainda não foi realizada e o nó `summarize` continua stub; quando a aula for feita, o `todo` vira teste de verdade.
 3. O teste 3 fala em “nova sessão”, mas hoje `userId` e `thread_id` são o mesmo valor no teste; separar identidade de sessão faz parte do redesenho dele.
 4. Fechar os recursos do Postgres no fim da suíte para o processo não lingerar depois dos testes.
 5. A pasta antiga do recomendador ainda existe dentro do monorepo; excluir só depois que a casa nova estiver provada por completo.
@@ -127,7 +127,72 @@ Observação registrada: o teste levou cerca de 7,2 s, mas o processo total levo
 
 ## 9. 🚀 Próximos passos
 
-1. Teste 2: separar “múltiplas trocas mesclam preferências” (alinhar agora, via `getSummary`) de “sumarização” (parte 3, pendente de propósito).
-2. Teste 5: confirmar o histórico da conversa como está, que já fala a língua atual.
-3. Teste 3: redesenhar com `userId` diferente de `thread_id`, provando recuperação de contexto em sessão nova de verdade.
-4. Teste 4: afirmar também que nada foi salvo, para o teste provar o nome que tem.
+1. Teste 5: confirmar o histórico da conversa como está, que já fala a língua atual.
+2. Teste 3: redesenhar com `userId` diferente de `thread_id`, provando recuperação de contexto em sessão nova de verdade.
+3. Teste 4: afirmar também que nada foi salvo, para o teste provar o nome que tem.
+4. Última aula do módulo: transformar o `it.todo` de sumarização e memória longa no Postgres em teste dirigido pelo conteúdo da aula.
+
+---
+
+## 10. 🔁 Incremento seguinte: teste 2, mescla em múltiplas trocas
+
+Depois do teste 1, o teste 2 foi investigado pelo mesmo método: primeiro o log, depois a evidência, só então o redesenho.
+
+O título antigo era **“Deve manter múltiplas trocas e fazer sumarização”** e ele quebrava na linha 91, de novo em `preferenceService.store.search`, com `store` undefined. Para chegar ali, os dois `graph.invoke` já tinham completado: a Sarah se apresentou gostando de indie e eletrônica e, na segunda troca, citou Tame Impala e Daft Punk.
+
+### 10.1 Separar as promessas do título
+
+O título misturava duas promessas de etapas diferentes:
+
+1. **Manter múltiplas trocas e mesclar preferências:** capacidade já entregue pela aplicação e provável agora.
+2. **Fazer sumarização:** conteúdo da última aula do módulo, **“Resumindo histórico de mensagens e persistência de longa duração usando Postgres”**, que ainda não foi realizada. O nó `summarize` continua stub e `needsSummarization` continua sempre `false`.
+
+A decisão foi não cobrar a segunda promessa dentro do teste da primeira. A mescla virou teste verde; a sumarização virou pendência explícita.
+
+### 10.2 Evidência do debug e do banco isolado
+
+Com breakpoint na linha 91, o painel mostrou `response2` com **4 mensagens**: humana, IA, humana, IA. O histórico das duas trocas estava mantido na mesma thread.
+
+A consulta somente leitura ao `test-memory.db`, com o debug pausado, mostrou uma única linha mesclada:
+
+```text
+test-user-...|Sarah|["indie","eletrônica","electronic"]|["Tame Impala","Daft Punk"]
+```
+
+Isso provou o comportamento central: a primeira troca gravou nome e gêneros; a segunda acrescentou as bandas sem apagar o que já existia. Também provou que o isolamento do teste 1 estava funcionando, porque a linha estava no banco de teste, não nas preferências reais.
+
+### 10.3 Redesenho aplicado
+
+O teste passou a se chamar **“Deve mesclar preferências em múltiplas trocas”** (commit `9805b12`). Saíram o `setTimeout`, o `namespace` e o `store.search`. As afirmações novas provam:
+
+- o histórico da segunda resposta tem pelo menos 4 mensagens;
+- `getSummary(testThreadId)` devolve a preferência salva;
+- o nome é Sarah;
+- os gêneros contêm indie e eletrônica/electronic;
+- as bandas contêm Tame Impala e Daft Punk.
+
+A asserção de gênero aceita “eletrônica” ou “electronic” porque a extração é feita por um modelo de linguagem e a palavra pode variar. O contrato afirmado é o campo estruturado conter o gênero, não uma grafia única.
+
+Logo depois do teste entrou a pendência explícita (commit `48452e9`):
+
+```ts
+it.todo('Deve resumir histórico e persistir memória de longa duração no Postgres');
+```
+
+### 10.4 Evidência e aprendizados
+
+Execução isolada por padrão de nome:
+
+```bash
+node --experimental-strip-types --env-file=.env --test --test-name-pattern="múltiplas trocas" tests/chat.e2e.test.ts
+```
+
+Resultado: **1 teste, 1 verde, 0 falhas**.
+
+Aprendizados deste incremento:
+
+1. **Título de teste também é contrato.** Se o título promete duas etapas, o teste mistura duas classes de exigência e trava. Separar o título separou o problema.
+2. **`it.todo` é memória do mapa, não desistência.** Ele mantém a última aula visível na suíte sem fingir que a capacidade já existe. Quando a aula for feita, o `todo` é o ponto de partida do próximo teste dirigido.
+3. **Mescla se prova pelo estado final completo.** Não basta a segunda troca salvar bandas; é preciso afirmar que nome e gêneros da primeira continuam lá. É isso que distingue mesclar de sobrescrever.
+4. **Mensagem de commit também precisa de conferência.** O primeiro commit do teste 2 dizia que a sumarização tinha sido marcada como `todo`, mas a linha não tinha entrado no arquivo. A conferência no GitHub pegou a divergência e um commit pequeno de correção fechou o marco sem reescrever história.
+
