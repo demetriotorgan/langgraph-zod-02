@@ -1,0 +1,17 @@
+dbdata/
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+outputs/
+
+# LangGraph API
+.langgraph_api
+
+# bancos locais
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
