@@ -103,6 +103,8 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     assert.ok(bands.includes('daft punk'), 'Banda Daft Punk deve estar salva');
   });
 
+  it.todo('Deve resumir histórico e persistir memória de longa duração no Postgres');
+
   it('Deve recuperar contexto em nova sessão', async () => {
     const testThreadId = `test-user-${Date.now()}`;
     const config = {
