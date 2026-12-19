@@ -62,7 +62,7 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     assert.ok(genres.includes('metal'), 'Gênero metal deve estar salvo');
   });
 
-  it('Deve manter múltiplas trocas e fazer sumarização', async () => {
+  it('Deve mesclar preferências em múltiplas trocas', async () => {
     const testThreadId = `test-user-${Date.now()}`;
     const config = {
       configurable: { thread_id: testThreadId },
@@ -85,19 +85,22 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
       config
     );
 
-    await new Promise(resolve => setTimeout(resolve, 500));
+    assert.ok(response2.messages.length >= 4, 'Histórico deve manter as duas trocas');
+    const savedPreferences = await preferenceService.getSummary(testThreadId);
 
-    const namespace = ['memories', testThreadId];
-    const savedMemories = await preferenceService.store.search(namespace, { limit: 10 });
+    assert.ok(savedPreferences, 'Preferências devem estar salvas');
+    assert.equal(savedPreferences.name, 'Sarah', 'Nome deve estar salvo');
 
-    assert.ok(savedMemories.length > 0, 'Memórias devem existir');
-
-    const memoriesText = savedMemories.map((m: any) => m.value.data.toLowerCase()).join(' ');
-    assert.ok(memoriesText.includes('sarah'), 'Nome deve estar salvo');
+    const genres = (savedPreferences.favoriteGenres ?? []).map((g: string) => g.toLowerCase());
+    assert.ok(genres.includes('indie'), 'Gênero indie deve estar salvo');
     assert.ok(
-      memoriesText.includes('indie') || memoriesText.includes('eletrônica') || memoriesText.includes('electronic'),
-      'Gêneros devem estar salvos'
+      genres.includes('eletrônica') || genres.includes('electronic'),
+      'Gênero eletrônica deve estar salvo'
     );
+
+    const bands = (savedPreferences.favoriteBands ?? []).map((b: string) => b.toLowerCase());
+    assert.ok(bands.includes('tame impala'), 'Banda Tame Impala deve estar salva');
+    assert.ok(bands.includes('daft punk'), 'Banda Daft Punk deve estar salva');
   });
 
   it('Deve recuperar contexto em nova sessão', async () => {
