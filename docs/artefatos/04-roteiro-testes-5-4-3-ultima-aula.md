@@ -101,7 +101,7 @@ Fechado em 21/12/2026:
 
 ---
 
-## Passo 3 — Teste 3: recuperar contexto em nova sessão
+## Passo 3 — Teste 3: recuperar contexto em nova sessão ✅ fechado em 21/12/2026
 
 ### Por que ele vem em terceiro
 
@@ -143,9 +143,14 @@ Esperado: 1 teste, 1 verde. O verde prova que a memória de preferências atrave
 
 ### Fechamento do passo
 
-- Commit só do teste redesenhado.
-- Conferência no GitHub.
-- Registro no diário: identidade versus sessão, e por que o teste antigo não expressava o próprio título.
+Fechado em 21/12/2026:
+
+- Rodada de base vermelha em `store.search`, linha 126, confirmando a língua antiga e a ausência de sessão nova.
+- Redesenho com mesmo `userId` e threads `sessao-1`/`sessao-2`, prova estruturada via `getSummary(userId)` e reconhecimento conversacional na segunda sessão.
+- Idade omitida pelo modelo numa rodada e presente na seguinte; prompt fortalecido com exemplo de idade usando outra pessoa, Lia, 34 anos, sem decorar o dado do teste.
+- Commit único `5e13114` com teste e prompt juntos, conferido no GitHub pelo diff inteiro.
+- Suíte completa deu 4 verdes, 1 todo e teste 2 vermelho por grafia de gênero com/sem acento; breakpoint provou variação de grafia, asserção normalizada e teste 2 verde isolado, commit `8b7da4e`.
+- Registro no diário do Dia 03 e nestes artefatos. Falta a suíte completa final esperando 5 verdes e 1 todo.
 
 ---
 

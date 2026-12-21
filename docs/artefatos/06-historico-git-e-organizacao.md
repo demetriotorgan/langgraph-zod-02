@@ -30,6 +30,9 @@ A pasta antiga dentro do monorepo ainda não foi excluída. A exclusão é um pa
 | `c1f54ee` | Teste 5 de histórico fortalecido e verde, provando as duas trocas completas. |
 | `a6fc218` | Diário do Dia 03 e artefatos atualizados com o teste 5 fechado. |
 | `ba26580` | Teste 4 provando que pergunta simples não extrai preferências. |
+| `e801e17` | Diário do Dia 03 e artefatos atualizados com o teste 4 fechado. |
+| `5e13114` | Teste 3 recuperando contexto em nova sessão, separando usuário de thread, com exemplo de idade no prompt. |
+| `8b7da4e` | Normalização de acentos ao conferir gêneros salvos no teste 2. |
 
 ## Regras de coordenação
 

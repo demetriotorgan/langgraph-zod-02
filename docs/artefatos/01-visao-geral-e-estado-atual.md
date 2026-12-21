@@ -19,7 +19,7 @@ O módulo é dirigido a testes: o projeto começa pelo teste quebrando e o códi
 - A pasta local de trabalho é `~/Projetos/EgnIA/recomendador-de-musica`.
 - O LangGraph Studio abre o chat e o grafo `song_highlights` depois da correção do export em `src/graph/factory.ts`.
 - A aplicação conversa, extrai preferências estruturadas, salva no SQLite e mantém histórico por thread no Postgres.
-- Testes 1, 2, 5 e 4 estão alinhados à aplicação e verdes. Em 21/12/2026, o teste 5, de histórico, foi fortalecido para provar as duas trocas completas na mesma thread, commit `c1f54ee`, e o teste 4 passou a provar que pergunta simples não cria preferências salvas, commit `ba26580`.
+- Testes 1, 2, 5, 4 e 3 estão alinhados à aplicação e verdes isolados. Em 21/12/2026, o teste 5, de histórico, foi fortalecido para provar as duas trocas completas na mesma thread, commit `c1f54ee`; o teste 4 passou a provar que pergunta simples não cria preferências salvas, commit `ba26580`; e o teste 3 foi redesenhado separando `userId` de `thread_id`, provando recuperação de contexto em nova sessão, commit `5e13114`, com exemplo de idade no prompt. A suíte completa deu 4 verdes, 1 todo e teste 2 vermelho por grafia de gênero com/sem acento; a asserção foi normalizada e o teste 2 ficou verde isolado, commit `8b7da4e`. Falta a suíte completa final esperando 5 verdes e 1 todo.
 - A sumarização e a memória longa no Postgres estão registradas como `it.todo`, aguardando a última aula.
 
 ## Ponto de retomada
@@ -28,8 +28,9 @@ A ordem combinada para fechar as pendências antes de retomar as aulas é:
 
 1. ~~Teste 5 — histórico da conversa.~~ Fechado em 21/12/2026, commit `c1f54ee`.
 2. ~~Teste 4 — responder sem extrair preferências.~~ Fechado em 21/12/2026, commit `ba26580`.
-3. Teste 3 — recuperar contexto em nova sessão. **Próximo passo.**
-4. Última aula — transformar o `it.todo` de sumarização e memória longa no Postgres em teste dirigido pelo conteúdo da aula.
+3. ~~Teste 3 — recuperar contexto em nova sessão.~~ Fechado em 21/12/2026, commit `5e13114`; normalização de acentos do teste 2 em `8b7da4e`.
+4. Suíte completa final em terminal comum, esperando 5 verdes e 1 todo. **Próximo passo.**
+5. Última aula — transformar o `it.todo` de sumarização e memória longa no Postgres em teste dirigido pelo conteúdo da aula.
 
 O roteiro detalhado está em `04-roteiro-testes-5-4-3-ultima-aula.md`.
 
