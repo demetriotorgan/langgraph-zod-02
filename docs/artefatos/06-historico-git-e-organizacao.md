@@ -28,6 +28,8 @@ A pasta antiga dentro do monorepo ainda não foi excluída. A exclusão é um pa
 | `e69a7a4` | Diário do Dia 02 atualizado com o teste 2. |
 | `1c5f068` | Repositório de artefatos iniciado, com o roteiro 5-4-3-última aula. |
 | `c1f54ee` | Teste 5 de histórico fortalecido e verde, provando as duas trocas completas. |
+| `a6fc218` | Diário do Dia 03 e artefatos atualizados com o teste 5 fechado. |
+| `ba26580` | Teste 4 provando que pergunta simples não extrai preferências. |
 
 ## Regras de coordenação
 

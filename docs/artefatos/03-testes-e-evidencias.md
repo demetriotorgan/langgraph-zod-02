@@ -17,7 +17,7 @@ Cada exigência de teste tem uma classe:
 | 2. Mesclar preferências em múltiplas trocas | ✅ Verde | Histórico mantém duas trocas e a mescla preserva nome/gêneros da primeira enquanto acrescenta bandas da segunda. | Nenhuma. Marco fechado. |
 | `it.todo` de sumarização e memória longa no Postgres | ⬜ Pendente explícito | Registra a última aula no mapa da suíte sem fingir implementação. | Virar teste dirigido depois da aula. |
 | 3. Recuperar contexto em nova sessão | ❌ Quebrando e mal expresso | Hoje só tenta ler via `store.search`, sem abrir sessão nova e sem separar `userId` de `thread_id`. | Redesenhar conforme o roteiro. |
-| 4. Responder sem extrair preferências | ⚠️ Passa provando pouco | Só afirma que existe resposta. Não prova que nada foi salvo. | Adicionar asserção negativa com `getSummary` igual a `null`. |
+| 4. Responder sem extrair preferências | ✅ Verde fortalecido | Responde à pergunta simples e `getSummary` devolve `null`: nenhuma preferência foi criada. | Nenhuma. Marco fechado em 21/12/2026, commit `ba26580`. |
 | 5. Manter histórico da conversa | ✅ Verde fortalecido | Pelo menos 4 mensagens, primeira troca com Taylor/pop, segunda troca com “animado” e última mensagem da IA, tudo na mesma thread. | Nenhuma. Marco fechado em 21/12/2026, commit `c1f54ee`. |
 
 ## Evidências já colhidas
@@ -47,6 +47,14 @@ Cada exigência de teste tem uma classe:
 - Correção sem tocar na aplicação: pelo menos 4 mensagens, presença da primeira troca com Taylor/pop, presença da segunda troca com “animado” e última mensagem da IA.
 - No caminho, erro de TypeScript strict por `content` com `any` implícito, corrigido anotando o parâmetro como `string`.
 - Resultado: 1 teste, 1 verde fortalecido. Commit `c1f54ee`, conferido no GitHub com as asserções no arquivo.
+
+### Teste 4
+
+- Rodado como estava em 21/12/2026: 1 teste, 1 verde, provando só que existe resposta para “Qual é sua música favorita?”.
+- O título prometia “sem extrair preferências”, mas nada conferia salvamento: de novo a classe fortalecer a prova.
+- Correção: asserção negativa com `preferenceService.getSummary(testThreadId)` igual a `null`, nenhuma linha de preferência criada no SQLite isolado.
+- O risco conhecido era falso positivo de extração do modelo; não aconteceu nesta rodada.
+- Resultado: 1 teste, 1 verde fortalecido. Commit `ba26580`, conferido no GitHub com a asserção no arquivo.
 
 ## Fragilidade conhecida dos testes e2e
 

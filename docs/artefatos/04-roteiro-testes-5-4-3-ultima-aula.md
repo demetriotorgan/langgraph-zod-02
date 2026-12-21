@@ -56,7 +56,7 @@ Fechado em 21/12/2026:
 
 ---
 
-## Passo 2 — Teste 4: responder sem extrair preferências
+## Passo 2 — Teste 4: responder sem extrair preferências ✅ fechado em 21/12/2026
 
 ### Por que ele vem em segundo
 
@@ -92,9 +92,12 @@ Esperado: 1 teste, 1 verde, com resposta presente e nenhuma preferência salva.
 
 ### Fechamento do passo
 
-- Commit só do teste, ou do teste mais ajuste de prompt se a evidência pedir.
-- Conferência no GitHub.
-- Registro no diário: diferença entre provar resposta e provar ausência de salvamento.
+Fechado em 21/12/2026:
+
+- Rodada de base verde provando só resposta, depois asserção negativa com `getSummary(testThreadId)` igual a `null`.
+- Nenhum ajuste de prompt foi necessário; o modelo não extraiu nada da pergunta simples nesta rodada.
+- Commit só do teste: `ba26580`, conferido no GitHub.
+- Registro no diário do Dia 03 e nestes artefatos.
 
 ---
 

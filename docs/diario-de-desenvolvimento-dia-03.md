@@ -6,7 +6,7 @@
 | **Autor** | Demetrio |
 | **Data** | 21/12/2026 |
 | **Dia** | 03 |
-| **Status geral** | ✅ Teste 5 de histórico fortalecido e verde; faltam os testes 4 e 3, e o `it.todo` da última aula |
+| **Status geral** | ✅ Testes 5 e 4 fortalecidos e verdes; falta o teste 3, e o `it.todo` da última aula |
 
 ---
 
@@ -91,6 +91,40 @@ Não prova ainda:
 2. **Evidência antes de redesenho continua valendo.** Rodar o teste como estava separou o que já funcionava, chave, Postgres e histórico, do que faltava provar.
 3. **Erro de tipo no teste não é erro da aplicação.** O `any` implícito apareceu no código novo do teste e se resolveu com anotação explícita, sem tocar no grafo.
 
-## 8. ⏭️ Próximo passo
+## 8. ⏭️ Próximo passo depois do teste 5
 
 Teste 4, “Deve responder perguntas simples sem extrair preferências”: adicionar a asserção negativa de que `preferenceService.getSummary(testThreadId)` devolve `null` depois de uma pergunta simples. Depois, teste 3, nova sessão separando `userId` de `thread_id`. A última aula continua como `it.todo` até ser realizada.
+
+---
+
+## 9. 🔎 Incremento seguinte: teste 4, responder sem extrair
+
+Na mesma noite, ainda em ritmo leve, o teste 4 seguiu o mesmo método do teste 5.
+
+Rodado como estava, isolado por padrão de nome, o resultado foi **1 teste, 1 verde**, provando apenas que existe resposta para “Qual é sua música favorita?”. O título prometia “sem extrair preferências”, mas nada conferia salvamento. De novo a classe **fortalecer a prova**.
+
+O fortalecimento foi a asserção negativa na língua atual da aplicação:
+
+```ts
+const savedPreferences = await preferenceService.getSummary(testThreadId);
+
+assert.equal(
+  savedPreferences,
+  null,
+  'Pergunta simples não deve criar preferências salvas'
+);
+```
+
+Como nesse teste o `testThreadId` também é o `userId`, o `getSummary` procura a linha de preferências desse usuário no SQLite isolado. Nenhuma linha criada significa retorno `null`.
+
+Nova execução isolada: **1 teste, 1 verde fortalecido**. O risco conhecido era o modelo decidir salvar algo indevido, porque quem decide `shouldSavePreferences` é o modelo guiado pelo prompt. Não aconteceu nesta rodada; se um dia ficar vermelho por falso positivo de extração, o vermelho será informação sobre o prompt, a investigar pelo que foi salvo, sem enfraquecer a asserção para fazer passar.
+
+Commit de Demetrio, conferido no GitHub no topo da `main`, com a asserção negativa no arquivo:
+
+- `ba26580` — `test: provar que pergunta simples nao extrai preferencias`
+
+Com isso, o contrato de extração fica guardado dos dois lados: salva quando deve, testes 1 e 2, e não salva quando não deve, teste 4.
+
+## 10. ⏭️ Próximo passo
+
+Teste 3, “Deve recuperar contexto em nova sessão”: redesenhar separando `userId` de `thread_id`, mesmo usuário em thread nova, afirmando a recuperação estruturada via `getSummary(userId)` e o reconhecimento conversacional. É o último dos três; depois dele, só o `it.todo` da última aula, ainda não realizada.
