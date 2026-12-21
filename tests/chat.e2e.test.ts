@@ -178,12 +178,32 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
       config
     );
 
-    assert.ok(response2.messages.length >= 2, 'Deve ter múltiplas mensagens no histórico');
-
-    const hasUserMessage = response2.messages.some((msg: any) =>
-      msg._getType() === 'human' && msg.content.includes('animado')
+    assert.ok(
+      response2.messages.length >= 4,
+      'Histórico deve manter as duas trocas completas'
     );
 
-    assert.ok(hasUserMessage, 'Deve manter histórico da conversa');
+    const humanMessages = response2.messages
+      .filter((msg: any) => msg._getType() === 'human')
+      .map((msg: any) => String(msg.content).toLowerCase());
+
+
+    assert.ok(
+      humanMessages.some(
+        (content: string) => content.includes('taylor') && content.includes('pop')
+      ),
+      'Histórico deve manter a primeira troca, Taylor e pop'
+    );
+    assert.ok(
+      humanMessages.some((content: string) => content.includes('animado')),
+      'Histórico deve manter a segunda troca, pedido animado'
+    );
+
+    const lastMessage = response2.messages[response2.messages.length - 1];
+    assert.equal(
+      lastMessage._getType(),
+      'ai',
+      'Última mensagem do histórico deve ser da IA'
+    );
   });
 });
