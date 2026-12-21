@@ -13,21 +13,21 @@ O módulo é dirigido a testes: o projeto começa pelo teste quebrando e o códi
 - Cada incremento vira registro no diário de desenvolvimento.
 - A última aula do módulo se chama **“Resumindo histórico de mensagens e persistência de longa duração usando Postgres”** e ainda não foi realizada.
 
-## Estado atual em 19/12/2026
+## Estado atual em 21/12/2026
 
 - O projeto saiu do monorepo da pós e ganhou repositório dedicado: `demetriotorgan/langgraph-zod-02`.
 - A pasta local de trabalho é `~/Projetos/EgnIA/recomendador-de-musica`.
 - O LangGraph Studio abre o chat e o grafo `song_highlights` depois da correção do export em `src/graph/factory.ts`.
 - A aplicação conversa, extrai preferências estruturadas, salva no SQLite e mantém histórico por thread no Postgres.
-- Testes 1 e 2 estão alinhados à aplicação e verdes.
+- Testes 1, 2 e 5 estão alinhados à aplicação e verdes. O teste 5, de histórico, foi fortalecido em 21/12/2026 para provar as duas trocas completas na mesma thread, commit `c1f54ee`.
 - A sumarização e a memória longa no Postgres estão registradas como `it.todo`, aguardando a última aula.
 
 ## Ponto de retomada
 
 A ordem combinada para fechar as pendências antes de retomar as aulas é:
 
-1. Teste 5 — histórico da conversa.
-2. Teste 4 — responder sem extrair preferências.
+1. ~~Teste 5 — histórico da conversa.~~ Fechado em 21/12/2026, commit `c1f54ee`.
+2. Teste 4 — responder sem extrair preferências. **Próximo passo.**
 3. Teste 3 — recuperar contexto em nova sessão.
 4. Última aula — transformar o `it.todo` de sumarização e memória longa no Postgres em teste dirigido pelo conteúdo da aula.
 

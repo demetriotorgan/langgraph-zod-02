@@ -18,7 +18,7 @@ Cada exigência de teste tem uma classe:
 | `it.todo` de sumarização e memória longa no Postgres | ⬜ Pendente explícito | Registra a última aula no mapa da suíte sem fingir implementação. | Virar teste dirigido depois da aula. |
 | 3. Recuperar contexto em nova sessão | ❌ Quebrando e mal expresso | Hoje só tenta ler via `store.search`, sem abrir sessão nova e sem separar `userId` de `thread_id`. | Redesenhar conforme o roteiro. |
 | 4. Responder sem extrair preferências | ⚠️ Passa provando pouco | Só afirma que existe resposta. Não prova que nada foi salvo. | Adicionar asserção negativa com `getSummary` igual a `null`. |
-| 5. Manter histórico da conversa | ⚠️ Provavelmente passa provando pouco | Afirma pelo menos 2 mensagens e procura só a segunda mensagem humana. | Fortalecer para pelo menos 4 mensagens e presença da primeira troca. |
+| 5. Manter histórico da conversa | ✅ Verde fortalecido | Pelo menos 4 mensagens, primeira troca com Taylor/pop, segunda troca com “animado” e última mensagem da IA, tudo na mesma thread. | Nenhuma. Marco fechado em 21/12/2026, commit `c1f54ee`. |
 
 ## Evidências já colhidas
 
@@ -39,6 +39,14 @@ Cada exigência de teste tem uma classe:
 - O título misturava mescla, já entregue, com sumarização, da última aula ainda não realizada.
 - Correção: título só de mescla, asserções via `getSummary` e `it.todo` explícito para sumarização.
 - Resultado: 1 teste, 1 verde. Commits `9805b12` e `48452e9`.
+
+### Teste 5
+
+- Rodado como estava em 21/12/2026: 1 teste, 1 verde, mas provando pouco, apenas `>= 2` mensagens e a palavra “animado”.
+- Se a primeira troca tivesse sumido do histórico, o teste passaria do mesmo jeito: caso da classe fortalecer a prova.
+- Correção sem tocar na aplicação: pelo menos 4 mensagens, presença da primeira troca com Taylor/pop, presença da segunda troca com “animado” e última mensagem da IA.
+- No caminho, erro de TypeScript strict por `content` com `any` implícito, corrigido anotando o parâmetro como `string`.
+- Resultado: 1 teste, 1 verde fortalecido. Commit `c1f54ee`, conferido no GitHub com as asserções no arquivo.
 
 ## Fragilidade conhecida dos testes e2e
 

@@ -26,6 +26,8 @@ A pasta antiga dentro do monorepo ainda não foi excluída. A exclusão é um pa
 | `9805b12` | Teste 2 mesclando preferências em múltiplas trocas. |
 | `48452e9` | Sumarização registrada como `it.todo` explícito. |
 | `e69a7a4` | Diário do Dia 02 atualizado com o teste 2. |
+| `1c5f068` | Repositório de artefatos iniciado, com o roteiro 5-4-3-última aula. |
+| `c1f54ee` | Teste 5 de histórico fortalecido e verde, provando as duas trocas completas. |
 
 ## Regras de coordenação
 

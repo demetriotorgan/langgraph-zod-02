@@ -13,7 +13,7 @@ Regra de execução para todos os passos: um teste por vez, evidência antes de 
 
 ---
 
-## Passo 1 — Teste 5: manter histórico da conversa
+## Passo 1 — Teste 5: manter histórico da conversa ✅ fechado em 21/12/2026
 
 ### Por que ele vem primeiro
 
@@ -47,9 +47,12 @@ Esperado: 1 teste, 1 verde. O verde prova que o checkpointer manteve a conversa 
 
 ### Fechamento do passo
 
-- Commit só do teste, com mensagem dizendo que o histórico foi fortalecido.
-- Conferência no GitHub.
-- Registro no diário: o que o teste provava antes, o que prova agora e por que `>= 2` era fraco.
+Fechado em 21/12/2026:
+
+- Rodada de base verde provando pouco, depois asserções fortalecidas para pelo menos 4 mensagens, primeira troca com Taylor/pop, segunda troca com “animado” e última mensagem da IA.
+- Erro de `any` implícito no parâmetro `content` corrigido com anotação `string`.
+- Commit só do teste: `c1f54ee`, conferido no GitHub.
+- Registro no diário do Dia 03 e nestes artefatos.
 
 ---
 
