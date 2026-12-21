@@ -91,10 +91,12 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     assert.ok(savedPreferences, 'Preferências devem estar salvas');
     assert.equal(savedPreferences.name, 'Sarah', 'Nome deve estar salvo');
 
-    const genres = (savedPreferences.favoriteGenres ?? []).map((g: string) => g.toLowerCase());
+    const genres = (savedPreferences.favoriteGenres ?? []).map((g: string) =>
+      g.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    );
     assert.ok(genres.includes('indie'), 'Gênero indie deve estar salvo');
     assert.ok(
-      genres.includes('eletrônica') || genres.includes('electronic'),
+      genres.includes('eletronica') || genres.includes('electronic'),
       'Gênero eletrônica deve estar salvo'
     );
 
