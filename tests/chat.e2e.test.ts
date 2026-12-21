@@ -153,6 +153,13 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     );
 
     assert.ok(response.messages.length > 0, 'Deve ter resposta');
+    const savedPreferences = await preferenceService.getSummary(testThreadId);
+
+    assert.equal(
+      savedPreferences,
+      null,
+      'Pergunta simples não deve criar preferências salvas'
+    );
   });
 
   it('Deve manter histórico da conversa', async () => {
