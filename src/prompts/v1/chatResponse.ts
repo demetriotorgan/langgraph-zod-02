@@ -50,6 +50,15 @@ export const getSystemPrompt = (userContext?: string) => {
         }
       },
       {
+        usuario: 'Sou a Lia, tenho 34 anos e adoro MPB e bossa nova',
+        resposta: {
+          message: 'Prazer, Lia! MPB e bossa nova são uma combinação linda. Já ouviu "Águas de Março" com Elis Regina e Tom Jobim?',
+          preferences: { name: 'Lia', age: 34, favoriteGenres: ['MPB', 'bossa nova'] },
+          shouldSavePreferences: true,
+          nota_importante: 'EXTRAIR nome, idade e gêneros declarados explicitamente pelo usuário'
+        }
+      },
+      {
         usuario: 'Pode recomendar músicas?',
         resposta: {
           message: 'Claro! Baseado no seu gosto por rock, experimente "The Pretender" do Foo Fighters e "Photograph" do Def Leppard!',

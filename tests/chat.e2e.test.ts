@@ -106,34 +106,59 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
   it.todo('Deve resumir histórico e persistir memória de longa duração no Postgres');
 
   it('Deve recuperar contexto em nova sessão', async () => {
-    const testThreadId = `test-user-${Date.now()}`;
-    const config = {
-      configurable: { thread_id: testThreadId },
-      context: { userId: testThreadId }
+    const userId = `test-user-${Date.now()}`;
+    const firstThreadId = `${userId}-sessao-1`;
+    const secondThreadId = `${userId}-sessao-2`;
+
+    const firstConfig = {
+      configurable: { thread_id: firstThreadId },
+      context: { userId }
+    };
+
+    const secondConfig = {
+      configurable: { thread_id: secondThreadId },
+      context: { userId }
     };
 
     await graph.invoke(
       {
         messages: [new HumanMessage('Meu nome é Marcus, tenho 28 anos e adoro jazz e blues')],
-        userId: testThreadId,
+        userId,
       },
-      config
+      firstConfig
     );
 
-    await new Promise(resolve => setTimeout(resolve, 500));
+    const savedPreferences = await preferenceService.getSummary(userId);
 
-    const namespace = ['memories', testThreadId];
-    const savedMemories = await preferenceService.store.search(namespace, { limit: 10 });
+    assert.ok(savedPreferences, 'Preferências devem estar salvas');
+    assert.equal(savedPreferences.name, 'Marcus', 'Nome deve estar salvo');
+    assert.equal(savedPreferences.age, 28, 'Idade deve estar salva');
 
-    assert.ok(savedMemories.length > 0, 'Deve recuperar informações básicas');
+    const genres = (savedPreferences.favoriteGenres ?? []).map((g: string) => g.toLowerCase());
+    assert.ok(genres.includes('jazz'), 'Gênero jazz deve estar salvo');
+    assert.ok(genres.includes('blues'), 'Gênero blues deve estar salvo');
 
-    const memoriesText = savedMemories.map((m: any) => m.value.data).join(' ');
-    assert.ok(memoriesText.includes('Marcus'), 'Deve incluir nome');
-    assert.ok(memoriesText.includes('28'), 'Deve incluir idade');
+    const response2 = await graph.invoke(
+      {
+        messages: [new HumanMessage('Oi de novo! Pode me recomendar algo para ouvir hoje?')],
+        userId,
+      },
+      secondConfig
+    );
+
+    assert.equal(
+      response2.messages.length,
+      2,
+      'Nova sessão deve começar com histórico novo, sem a conversa anterior'
+    );
+
+    const lastMessage = response2.messages.at(-1);
+    assert.equal(lastMessage._getType(), 'ai', 'Última mensagem deve ser da IA');
+
+    const content = String(lastMessage.content).toLowerCase();
     assert.ok(
-      memoriesText.toLowerCase().includes('jazz') ||
-      memoriesText.toLowerCase().includes('blues'),
-      'Deve incluir gêneros'
+      content.includes('marcus') || content.includes('jazz') || content.includes('blues'),
+      'Nova sessão deve recuperar o contexto do usuário'
     );
   });
 
