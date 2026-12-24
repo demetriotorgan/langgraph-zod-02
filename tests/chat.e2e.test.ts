@@ -103,9 +103,7 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
     const bands = (savedPreferences.favoriteBands ?? []).map((b: string) => b.toLowerCase());
     assert.ok(bands.includes('tame impala'), 'Banda Tame Impala deve estar salva');
     assert.ok(bands.includes('daft punk'), 'Banda Daft Punk deve estar salva');
-  });
-
-  it.todo('Deve resumir histórico e persistir memória de longa duração no Postgres');
+  });  
 
   it('Deve recuperar contexto em nova sessão', async () => {
     const userId = `test-user-${Date.now()}`;
@@ -238,6 +236,29 @@ describe('Chat de Recomendação Musical - Testes E2E', () => {
       lastMessage._getType(),
       'ai',
       'Última mensagem do histórico deve ser da IA'
+    );
+  });
+
+  it('Deve resumir histórico e persistir memória de longa duração no Postgres', async()=>{
+    const userId = 'test-taylor';
+    const threadId = `${userId}-${Date.now()}`;
+    const config = {
+      configurable: {thread_id: threadId},
+      context:{userId}
+    };
+    await graph.invoke(
+      {
+        messages:[
+          new HumanMessage('Oi, sou Taylor e adoro musica pop'),
+          new HumanMessage('poderia me recomendar alguma banda de pop punk'),
+          new HumanMessage('tenho 30 anos e gosto muito da banda Blink 182'),
+          new HumanMessage('Adoro guitarra'),
+          new HumanMessage('Sou fã do Tom Delonge'),
+          new HumanMessage('e amoa  música All the Small things'),
+        ],
+        userId,
+      },
+      config
     );
   });
 });

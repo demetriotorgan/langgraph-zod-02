@@ -18,20 +18,21 @@ export const getSummarizationSystemPrompt = () => {
     tarefa: 'Analisar conversa e extrair preferências musicais estruturadas',
 
     campos_para_extrair: {
-      name: 'Nome do usuário',
-      age: 'Idade do usuário',
-      favoriteGenres: 'Todos os gêneros mencionados',
-      favoriteBands: 'Todas as bandas/artistas mencionados',
-      keyPreferences: 'Sumário de 2-4 frases sobre gostos, padrões de humor e contexto de escuta',
-      importantContext: 'Outros detalhes relevantes'
+      name: 'Nome declarado pelo usuário',
+      age: 'Idade declarada pelo usuário, somente se ele disser',
+      favoriteGenres: 'Gêneros que o USUÁRIO declarou gostar',
+      favoriteBands: 'Bandas/artistas que o USUÁRIO declarou gostar',
+      keyPreferences: 'Sumário de 2-4 frases apenas com o que o usuário declarou sobre seus gostos e contexto de escuta',
+      importantContext: 'Outros detalhes declarados pelo usuário'
     },
 
     regras: [
       'Combinar informações duplicadas',
-      'Ser específico sobre gêneros e artistas',
-      'Incluir associações de humor (ex: "gosta de rock animado ao fazer exercícios")',
-      'Se atualizando sumário anterior, preservar info não discutida na nova conversa',
-      'Incluir apenas informações explicitamente declaradas'
+      'Extrair somente o que o USUÁRIO declarou sobre si nas mensagens dele',
+      'NUNCA incluir bandas, artistas, músicas ou gêneros que a IA recomendou, sugeriu ou mencionou',
+      'Não inventar idade, títulos de músicas, hábitos, humor ou contexto que não estejam nas mensagens do usuário',
+      'Se atualizando sumário anterior, preservar apenas informações declaradas pelo usuário e remover recomendações da IA que tenham entrado como preferência',
+      'Incluir apenas informações explicitamente declaradas pelo usuário'
     ]
   });
 };

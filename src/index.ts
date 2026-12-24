@@ -30,7 +30,7 @@ async function main(): Promise<void> {
     const threadId = userId ? `user-${userId}` : `user-${Date.now()}`;
     const config = {
       configurable: { thread_id: threadId },
-      context: { userId: threadId }
+      context: { userId: actualUserId }
     };
 
     if (userId) {
@@ -41,8 +41,8 @@ async function main(): Promise<void> {
     const namespace = ['memories', threadId];
     // let userContext: string | undefined;
 
-    const userContext  = await preferenceService.getBasicInfo(actualUserId);
-    if(userContext){
+    const userContext = await preferenceService.getBasicInfo(actualUserId);
+    if (userContext) {
       console.log(`Informações do usuário carregadas: \n${userContext}\n`);
     }
 
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
         {
           messages: [new HumanMessage(initialMessage)],
           userContext,
-          userId: threadId,
+          userId: actualUserId,
         },
         config
       );
@@ -87,7 +87,7 @@ async function main(): Promise<void> {
         const result = await graph.invoke(
           {
             messages: [new HumanMessage(userInput)],
-            userId: threadId,
+            userId: actualUserId,
           },
           config
         );

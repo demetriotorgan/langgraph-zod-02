@@ -4,6 +4,7 @@ import type { GraphState } from '../graph.ts';
 import { ChatResponseSchema, getSystemPrompt, getUserPromptTemplate } from '../../prompts/v1/chatResponse.ts';
 import { AIMessage, HumanMessage } from 'langchain';
 import { PreferencesService } from '../../services/preferencesService.ts';
+import { config } from '../../config.ts'
 
 
 
@@ -32,12 +33,16 @@ export function createChatNode(llmClient: OpenRouterService, preferencesService:
       }      
     }
     const response = result.data
+    
+    const totalMessages = state.messages.length;
+    const needsSummarization = totalMessages >= config.maxMessagesToSummary
+
     return{
       messages:[
         new AIMessage(response.message)
       ],
       extractedPreferences: response.shouldSavePreferences ? response.preferences : undefined,
-      needsSummarization: false
+      needsSummarization,
     }    
   };
 }
